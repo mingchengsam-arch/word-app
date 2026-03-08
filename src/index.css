@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --color-brand-50: #f0f7ff;
+  --color-brand-100: #e0effe;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.5rem;
+}
+
+@layer base {
+  body {
+    @apply bg-[#fdfdfd] text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900;
+  }
+  
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Hide scrollbar for IE, Edge and Firefox */
+  * {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+}
+
+.markdown-body {
+  @apply text-slate-700 leading-relaxed;
+}
+
+.markdown-body h1, .markdown-body h2, .markdown-body h3 {
+  @apply font-display font-bold text-slate-900 mt-6 mb-4;
+}
+
+.paper-panel {
+  @apply bg-white border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.02)] rounded-4xl;
+}
+
+.modern-card {
+  @apply bg-white border border-slate-200/50 shadow-[0_20px_50px_rgba(0,0,0,0.03)] rounded-5xl backdrop-blur-sm transition-all duration-500;
+}
+
+.glass-card {
+  @apply bg-white/70 backdrop-blur-xl border border-white/20 shadow-2xl rounded-5xl;
+}
+
+.layered-card {
+  @apply relative bg-white border border-slate-200/60 rounded-4xl shadow-[0_10px_40px_rgba(0,0,0,0.02)] transition-all duration-300;
+}
+
+.layered-card::after {
+  content: '';
+  @apply absolute inset-0 rounded-4xl shadow-[0_20px_60px_rgba(0,0,0,0.05)] opacity-0 transition-opacity duration-300 pointer-events-none;
+}
+
+.layered-card:hover::after {
+  @apply opacity-100;
+}
+
+.blue-glass-button {
+  @apply bg-blue-600 text-white shadow-[0_10px_25px_-5px_rgba(37,99,235,0.3)] hover:shadow-[0_15px_30px_-5px_rgba(37,99,235,0.4)] transition-all duration-300 active:scale-95;
+}
+
+.neo-brutalist {
+  @apply border-2 border-slate-900 shadow-[4px_4px_0px_0px_rgba(15,23,42,1)] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] transition-all;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.text-glow {
+  text-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+}
+
+.inner-shadow-sm {
+  box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+}
